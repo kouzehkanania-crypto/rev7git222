@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FOOTBALL RING – SHOW MODE</title>
+
+<style>
+:root{
+  --neon:#00ffcc;
+  --blue:#00aaff;
+  --bg1:#07161b;
+  --bg2:#040c10;
+}
+*{box-sizing:border-box;}
+
+
+
+
+body{
+
+
+
+
+
+
+
+
+
+  margin:0;
+  height:100vh;
+  background:
+    radial-gradient(circle at top,rgba(0,255,204,.18),transparent 45%),
+    linear-gradient(180deg,var(--bg1),var(--bg2));
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  height:100vh;
+}
+
+/* ===== GAME ===== */
+.game{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.6s ease;
+}
+.game.shrink{
+  transform:scale(.45);
+  opacity:.25;
+}
+
+/* ===== SCORE PANEL ===== */
+.score-panel{
+  background:
+    linear-gradient(135deg,rgba(0,255,204,.18),rgba(0,80,100,.28));
+  padding:40px 90px;
+  border-radius:50px;
+  box-shadow:
+    0 0 60px rgba(0,255,204,.35),
+    inset 0 0 40px rgba(255,255,255,.08);
+  text-align:center;
+}
+
+.title{
+  font-size:56px;
+  margin-bottom:25px;
+  text-shadow:0 0 20px var(--neon);
+}
+
+/* TIMER */
+.timer{
+  font-size:220px;
+  font-weight:900;
+  background:linear-gradient(180deg,#ffffff,var(--neon));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 0 35px rgba(0,255,204,.8),
+    0 0 70px rgba(0,255,204,.5);
+}
+
+/* SCORE */
+.score{
+  margin-top:15px;
+  font-size:40px;
+  letter-spacing:3px;
+}
+.score span{
+  display:block;
+  font-size:150px;
+  font-weight:900;
+  background:linear-gradient(90deg,var(--neon),var(--blue));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 0 30px rgba(0,255,204,.8),
+    0 0 60px rgba(0,170,255,.6);
+}
+
+/* BUTTONS */
+button{
+  margin-top:10px;
+  padding:10px 44px;
+  font-size:15px;
+  border-radius:15px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--neon),#00bfa6);
+  font-weight:bold;
+}
+
+/* ===== CORNER ===== 
+.corner{
+  position:fixed;
+  right:20px;
+  padding:10px 18px;
+  font-size:14px;
+  border-radius:20px;
+  display:none;
+  z-index:20;
+}
+*/
+.corner{
+  position:fixed;
+  top:20px;
+  left:20px;
+
+  display:flex;
+  gap:50px;
+
+  z-index:20;
+}
+
+
+.corner button{
+  padding:10px 18px;
+  font-size:14px;
+  border-radius:8px;
+}
+
+
+
+#resetBtn{top:20px;}
+#startCornerBtn{top:60px;}
+
+/* ===== RANKING PANEL ===== */
+.ranking{
+  background:
+    radial-gradient(circle at top,rgba(0,255,204,.22),rgba(0,40,45,.95) 60%),
+    linear-gradient(135deg,#062a33,#041b22);
+  padding:30px;
+  overflow-y:auto;
+}
+
+/* ===== RANK ROW (CARD STYLE) ===== */
+.rank-item{
+  position:relative;
+  display:grid;
+  grid-template-columns:70px 50px 1fr 110px;
+  align-items:center;
+  gap:16px;
+  padding:20px 22px;
+  margin-bottom:16px;
+  border-radius:22px;
+
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.15)),
+    linear-gradient(90deg,#0a2a31,#071e24);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.5);
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+/* neon separator */
+.rank-item::after{
+  content:"";
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:-8px;
+  height:1px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,255,204,.35),
+    transparent
+  );
+}
+
+/* Rank number */
+.rank-num{
+  font-size:46px;
+  font-weight:900;
+  color:var(--neon);
+  text-align:center;
+}
+
+/* Flag */
+.rank-flag img{
+  width:40px;
+  height:26px;
+  border-radius:4px;
+}
+
+/* Name */
+.rank-name{
+  font-size:28px;
+  font-weight:700;
+}
+
+/* Score */
+.rank-score{
+  font-size:36px;
+  font-weight:900;
+  text-align:right;
+  color:var(--neon);
+}
+
+/* ===== LIVE PLAYER ===== */
+.rank-item.live{
+  background:
+    linear-gradient(180deg,rgba(0,255,204,.25),rgba(0,80,90,.35)),
+    linear-gradient(90deg,#0b3a42,#08272d);
+
+  border-left:8px solid var(--neon);
+
+  box-shadow:
+    0 0 25px rgba(0,255,204,.6),
+    inset 0 0 30px rgba(0,255,204,.35),
+    inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+/* ===== FINAL PLAYER (5s SPOTLIGHT) ===== */
+.rank-item.final{
+  background:
+    linear-gradient(120deg,#00ffcc,#007cff,#00ffcc);
+  background-size:300% 300%;
+  animation:finalGlow 2.2s linear infinite;
+
+  border:3px solid rgba(255,255,255,.9);
+
+  box-shadow:
+    0 0 50px rgba(255,255,255,.9),
+    0 0 120px rgba(0,255,204,.9);
+}
+.rank-item.final::after{display:none;}
+
+.rank-item.final *{
+  color:#002a30 !important;
+  text-shadow:0 0 12px rgba(255,255,255,.9);
+}
+
+@keyframes finalGlow{
+  0%{background-position:0% 50%;}
+  100%{background-position:300% 50%;}
+}
+
+/* ===== RESULTS MODE ===== */
+.container.results .ranking{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:60%;
+  height:80%;
+  border-radius:30px;
+}
+
+/* ===== OVERLAY ===== */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:30;
+}
+.modal{
+  background:#0e2a32;
+  padding:40px;
+  border-radius:20px;
+  width:320px;
+}
+.modal input,.modal select{
+  width:100%;
+  padding:12px;
+  font-size:18px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+
+<video id="demoVideo" muted loop style="
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+object-fit:contain;
+background:black;
+display:none;
+z-index:50;
+pointer-events:none;">
+  <source src="demo/demo.mp4" type="video/mp4">
+</video>
+
+
+<audio id="gameMusic" preload="auto"></audio>
+<div class="corner">
+  <button id="resetBtn">RESET</button>
+  <button id="startCornerBtn">▶ START</button>
+  <button id="saveListBtn">💾 SAVE</button>
+  <button id="loadListBtn">📂 OPEN</button>
+  <button id="newListBtn">🆕 NEW</button>
+  <button id="statsBtn">📊 STATS</button>
+</div>
+<input type="file" id="fileInput" accept=".json" style="display:none;">
+
+
+<div class="container" id="container">
+  <div class="game" id="game">
+    <div class="score-panel">
+      <div class="title">⚽ FOOTBALL RING</div>
+      <div class="timer" id="timer">30</div>
+      <div class="score">SCORE <span id="score">0</span></div>
+      <button id="connectBtn">CONNECT</button>
+    </div>
+  </div>
+
+  <div class="ranking" id="ranking">
+    <h2>🏆 RANKING1</h2>
+    <div id="rankingList"></div>
+  </div>
+</div>
+
+<!-- PLAYER INFO -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Player Info</h3>
+    <input id="playerName" placeholder="Player name">
+   <select id="country">
+  <!-- GCC & Middle East -->
+ <option value="PS">Palestine</option>
+  <option value="IR">Iran</option>
+ <option value="OM">Oman</option>
+  <option value="AE">UAE</option>
+  <option value="SA">Saudi Arabia</option>
+  <option value="QA">Qatar</option>
+  <option value="KW">Kuwait</option>
+  <option value="BH">Bahrain</option>
+ 
+  <option value="IQ">Iraq</option>
+  <option value="SY">Syria</option>
+  <option value="TR">Turkey</option>
+  <option value="JO">Jordan</option>
+  <option value="YE">Yemen</option>
+
+  <!-- Asia -->
+  <option value="PK">Pakistan</option>
+  <option value="AF">Afghanistan</option>
+  <option value="IN">India</option>
+  <option value="CN">China</option>
+  <option value="PH">Philippines</option>
+  <option value="ID">Indonesia</option>
+  <option value="MY">Malaysia</option>
+
+  <!-- Africa -->
+  <option value="EG">Egypt</option>
+  <option value="DZ">Algeria</option>
+  <option value="SD">Sudan</option>
+  <option value="MA">Morocco</option>
+
+  <!-- Europe -->
+  <option value="RU">Russia</option>
+  <option value="DE">Germany</option>
+  <option value="IT">Italy</option>
+  <option value="NL">Netherlands</option>
+  <option value="FR">France</option>
+  <option value="GR">Greece</option>
+
+  <!-- Others -->
+  <option value="US">USA</option>
+  <option value="GB">UK</option>
+<option value="AF">Afghanistan</option>
+<option value="AL">Albania</option>
+<option value="DZ">Algeria</option>
+<option value="AD">Andorra</option>
+<option value="AO">Angola</option>
+<option value="AR">Argentina</option>
+<option value="AM">Armenia</option>
+<option value="AU">Australia</option>
+<option value="AT">Austria</option>
+<option value="AZ">Azerbaijan</option>
+<option value="BH">Bahrain</option>
+<option value="BD">Bangladesh</option>
+<option value="BY">Belarus</option>
+<option value="BE">Belgium</option>
+<option value="BZ">Belize</option>
+<option value="BJ">Benin</option>
+<option value="BT">Bhutan</option>
+<option value="BO">Bolivia</option>
+<option value="BA">Bosnia and Herzegovina</option>
+<option value="BW">Botswana</option>
+<option value="BR">Brazil</option>
+<option value="BN">Brunei</option>
+<option value="BG">Bulgaria</option>
+<option value="BF">Burkina Faso</option>
+<option value="BI">Burundi</option>
+<option value="KH">Cambodia</option>
+<option value="CM">Cameroon</option>
+<option value="CA">Canada</option>
+<option value="TD">Chad</option>
+<option value="CL">Chile</option>
+<option value="CN">China</option>
+<option value="CO">Colombia</option>
+<option value="KM">Comoros</option>
+<option value="CG">Congo</option>
+<option value="CR">Costa Rica</option>
+<option value="HR">Croatia</option>
+<option value="CU">Cuba</option>
+<option value="CY">Cyprus</option>
+<option value="CZ">Czech Republic</option>
+<option value="DK">Denmark</option>
+<option value="DJ">Djibouti</option>
+<option value="DO">Dominican Republic</option>
+<option value="EC">Ecuador</option>
+<option value="EG">Egypt</option>
+<option value="SV">El Salvador</option>
+<option value="EE">Estonia</option>
+<option value="ET">Ethiopia</option>
+<option value="FI">Finland</option>
+<option value="FR">France</option>
+<option value="GA">Gabon</option>
+<option value="GE">Georgia</option>
+<option value="DE">Germany</option>
+<option value="GH">Ghana</option>
+<option value="GR">Greece</option>
+<option value="GT">Guatemala</option>
+<option value="GN">Guinea</option>
+<option value="HT">Haiti</option>
+<option value="HN">Honduras</option>
+<option value="HU">Hungary</option>
+<option value="IS">Iceland</option>
+<option value="IN">India</option>
+<option value="ID">Indonesia</option>
+<option value="IR">Iran</option>
+<option value="IQ">Iraq</option>
+<option value="IE">Ireland</option>
+
+<option value="IT">Italy</option>
+<option value="JM">Jamaica</option>
+<option value="JP">Japan</option>
+<option value="JO">Jordan</option>
+<option value="KZ">Kazakhstan</option>
+<option value="KE">Kenya</option>
+<option value="KW">Kuwait</option>
+<option value="KG">Kyrgyzstan</option>
+<option value="LA">Laos</option>
+<option value="LV">Latvia</option>
+<option value="LB">Lebanon</option>
+<option value="LS">Lesotho</option>
+<option value="LR">Liberia</option>
+<option value="LY">Libya</option>
+<option value="LT">Lithuania</option>
+<option value="LU">Luxembourg</option>
+<option value="MG">Madagascar</option>
+<option value="MW">Malawi</option>
+<option value="MY">Malaysia</option>
+<option value="MV">Maldives</option>
+<option value="ML">Mali</option>
+<option value="MT">Malta</option>
+<option value="MR">Mauritania</option>
+<option value="MU">Mauritius</option>
+<option value="MX">Mexico</option>
+<option value="MD">Moldova</option>
+<option value="MN">Mongolia</option>
+<option value="ME">Montenegro</option>
+<option value="MA">Morocco</option>
+<option value="MZ">Mozambique</option>
+<option value="MM">Myanmar</option>
+<option value="NA">Namibia</option>
+<option value="NP">Nepal</option>
+<option value="NL">Netherlands</option>
+<option value="NZ">New Zealand</option>
+<option value="NI">Nicaragua</option>
+<option value="NE">Niger</option>
+<option value="NG">Nigeria</option>
+<option value="KP">North Korea</option>
+<option value="MK">North Macedonia</option>
+<option value="NO">Norway</option>
+<option value="OM">Oman</option>
+<option value="PK">Pakistan</option>
+<option value="PA">Panama</option>
+<option value="PY">Paraguay</option>
+<option value="PE">Peru</option>
+<option value="PH">Philippines</option>
+<option value="PL">Poland</option>
+<option value="PT">Portugal</option>
+<option value="QA">Qatar</option>
+<option value="RO">Romania</option>
+<option value="RU">Russia</option>
+<option value="RW">Rwanda</option>
+<option value="SA">Saudi Arabia</option>
+<option value="SN">Senegal</option>
+<option value="RS">Serbia</option>
+<option value="SG">Singapore</option>
+<option value="SK">Slovakia</option>
+<option value="SI">Slovenia</option>
+<option value="SO">Somalia</option>
+<option value="ZA">South Africa</option>
+<option value="KR">South Korea</option>
+<option value="ES">Spain</option>
+<option value="LK">Sri Lanka</option>
+<option value="SD">Sudan</option>
+<option value="SE">Sweden</option>
+<option value="CH">Switzerland</option>
+<option value="SY">Syria</option>
+<option value="TW">Taiwan</option>
+<option value="TJ">Tajikistan</option>
+<option value="TZ">Tanzania</option>
+<option value="TH">Thailand</option>
+<option value="TN">Tunisia</option>
+<option value="TR">Turkey</option>
+<option value="TM">Turkmenistan</option>
+<option value="UG">Uganda</option>
+<option value="UA">Ukraine</option>
+<option value="AE">United Arab Emirates</option>
+<option value="GB">United Kingdom</option>
+<option value="US">United States</option>
+<option value="UY">Uruguay</option>
+<option value="UZ">Uzbekistan</option>
+<option value="VE">Venezuela</option>
+<option value="VN">Vietnam</option>
+<option value="YE">Yemen</option>
+<option value="ZM">Zambia</option>
+<option value="ZW">Zimbabwe</option>
+
+</select>
+    <button onclick="confirmPlayer()">CONFIRM</button>
+  </div>
+</div>
+<div id="statsPopup" style="
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  z-index:60;
+  align-items:center;
+  justify-content:center;
+">
+  <div style="
+    background:#0e2a32;
+    padding:30px;
+    border-radius:20px;
+    width:500px;
+    max-height:80%;
+    overflow:auto;
+  ">
+    <h2>📊 Daily Plays</h2>
+    <table id="statsTable" style="width:100%;color:white;"></table>
+    <button onclick="closeStats()">CLOSE</button>
+  </div>
+</div>
+<script>
+/* ===== BLE UUIDS ===== */
+const SERVICE_UUID="12345678-1234-1234-1234-1234567890ab";
+const CMD_UUID="12345678-1234-1234-1234-1234567890ac";
+const DATA_UUID="12345678-1234-1234-1234-1234567890ad";
+let lastActivity = Date.now();
+let commandChar,dataChar;
+let timer=30,interval,score=0;
+let currentPlayerId=null,lastFinishedPlayerId=null;
+let ranking=JSON.parse(localStorage.getItem("footballRanking"))||[];
+
+
+let dailyStats = JSON.parse(localStorage.getItem("dailyStats")) || {};
+const statsBtn = document.getElementById("statsBtn");
+const statsPopup = document.getElementById("statsPopup");
+const statsTable = document.getElementById("statsTable");
+
+
+
+
+
+
+
+
+
+const rankingList=document.getElementById("rankingList");
+const rankingBox=document.getElementById("ranking");
+const overlay=document.getElementById("overlay");
+const connectBtn=document.getElementById("connectBtn");
+const resetBtn=document.getElementById("resetBtn");
+const startCornerBtn=document.getElementById("startCornerBtn");
+const timerEl=document.getElementById("timer");
+const scoreEl=document.getElementById("score");
+const container=document.getElementById("container");
+const gameEl=document.getElementById("game");
+const fullscreenBtn=document.getElementById("fullscreenBtn");
+
+const saveListBtn=document.getElementById("saveListBtn");
+const loadListBtn=document.getElementById("loadListBtn");
+const newListBtn=document.getElementById("newListBtn");
+const fileInput=document.getElementById("fileInput");
+
+
+
+
+const demoVideo = document.getElementById("demoVideo");
+let idleTimer;
+const IDLE_TIME = 70000; // 1 minute
+let isDemoMode = false;
+const musicPlayer = document.getElementById("gameMusic");
+
+
+
+
+const gameMusicList = [
+  "music/music1.mp3",
+  "music/music2.mp3",
+  "music/music3.mp3",
+  "music/music4.mp3",
+  "music/music5.mp3",
+  "music/music6.mp3",
+  "music/music7.mp3"
+
+];
+
+function updateDailyStats(){
+  const today = new Date().toISOString().split("T")[0];
+
+  if(!dailyStats[today]){
+    dailyStats[today] = 0;
+  }
+
+  dailyStats[today]++;
+
+  localStorage.setItem("dailyStats", JSON.stringify(dailyStats));
+}
+
+function renderStats(){
+  statsTable.innerHTML = `
+    <tr style="border-bottom:1px solid rgba(255,255,255,0.2)">
+      <th style="text-align:left">Date</th>
+      <th style="text-align:right">Games</th>
+    </tr>
+  `;
+
+  for(let date in dailyStats){
+    statsTable.innerHTML += `
+      <tr>
+        <td>${date}</td>
+        <td style="text-align:right">${dailyStats[date]}</td>
+      </tr>
+    `;
+  }
+}
+
+function closeStats(){
+  statsPopup.style.display = "none";
+}
+
+function startIdleTimer(){
+
+  clearInterval(idleTimer);
+
+  idleTimer = setInterval(()=>{
+
+    if(Date.now() - lastActivity > IDLE_TIME){
+      startDemoMode();
+    }
+
+  }, 1000);
+
+}
+
+
+function startDemoMode(){
+
+  if(isDemoMode) return;
+
+  isDemoMode = true;
+
+  demoVideo.style.display = "block";
+  demoVideo.play();
+
+  // send to ESP32
+  if(commandChar){
+    commandChar.writeValueWithoutResponse(
+      new TextEncoder().encode("DEMO_ON")
+    );
+  }
+
+}
+
+
+function stopDemoMode(){
+
+  isDemoMode = false;
+
+  demoVideo.pause();
+  demoVideo.style.display = "none";
+
+  if(commandChar){
+    commandChar.writeValueWithoutResponse(
+      new TextEncoder().encode("DEMO_OFF")
+    );
+  }
+
+  startIdleTimer();
+}
+
+
+function playRandomMusic(){
+
+  const randomIndex = Math.floor(Math.random()*gameMusicList.length);
+
+  musicPlayer.src = gameMusicList[randomIndex];
+  musicPlayer.volume = 0.7;
+
+  const playPromise = musicPlayer.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      console.log("Autoplay blocked, continuing game...");
+    });
+  }
+
+}
+function stopMusic(){
+  musicPlayer.pause();
+  musicPlayer.currentTime = 0;
+}
+
+function flagURL(c){
+  return `https://flagcdn.com/w40/${c.toLowerCase()}.png`;
+}
+
+/* ===== RENDER ===== */
+function renderRanking(finalHighlight=false){
+  rankingList.innerHTML="";
+  ranking.forEach((r,i)=>{
+    let cls="rank-item";
+    if(r.id===currentPlayerId) cls+=" live";
+    if(finalHighlight && r.id===lastFinishedPlayerId) cls+=" final";
+    const d=document.createElement("div");
+    d.className=cls;
+    d.dataset.id=r.id;
+    d.innerHTML=`
+      <div class="rank-num">${i+1}</div>
+      <div class="rank-flag"><img src="${flagURL(r.country)}"></div>
+      <div class="rank-name">${r.name}</div>
+      <div class="rank-score">${r.score}</div>
+    `;
+    rankingList.appendChild(d);
+  });
+}
+
+
+
+
+
+
+/* ===== SCROLL ===== */
+function scrollTo(el,smooth=true){
+  if(!el)return;
+  rankingBox.scrollTo({
+    top:el.offsetTop-rankingBox.clientHeight/2+el.clientHeight/2,
+    behavior:smooth?"smooth":"auto"
+  });
+}
+function scrollTopSmooth(){
+  rankingBox.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+
+
+/* ===== CONNECT ===== */
+connectBtn.onclick=async()=>{
+  const device=await navigator.bluetooth.requestDevice({
+    filters:[{name:"FOOTBALL_RING"}],
+    optionalServices:[SERVICE_UUID]
+  });
+  const server=await device.gatt.connect();
+  const service=await server.getPrimaryService(SERVICE_UUID);
+  commandChar=await service.getCharacteristic(CMD_UUID);
+  dataChar=await service.getCharacteristic(DATA_UUID);
+  await dataChar.startNotifications();
+
+
+
+
+
+
+connectBtn.style.display="none";
+resetBtn.style.display="block";
+startCornerBtn.style.display="block";
+
+/*-----------------------------------------------------------------------*/
+
+  saveListBtn.style.display="block";
+loadListBtn.style.display="block";
+newListBtn.style.display="block";
+  
+  
+  function saveRankingToFile(){
+  const dataStr = JSON.stringify(ranking, null, 2);
+  const blob = new Blob([dataStr], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="football_ranking_"+Date.now()+".json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+
+loadListBtn.onclick=()=>{
+  fileInput.click();
+};
+
+fileInput.onchange=(e)=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  const reader=new FileReader();
+  reader.onload=function(evt){
+    ranking=JSON.parse(evt.target.result);
+    localStorage.setItem("footballRanking",JSON.stringify(ranking));
+    renderRanking();
+  };
+  reader.readAsText(file);
+};
+
+
+
+newListBtn.onclick=()=>{
+  if(confirm("Start new ranking list?")){
+    ranking=[];
+    localStorage.removeItem("footballRanking");
+    renderRanking();
+  }
+
+
+
+
+
+
+};
+
+
+
+["click","keydown","touchstart"].forEach(evt=>{
+  document.addEventListener(evt, ()=>{
+    
+    lastActivity = Date.now();
+
+    // 🔥 ALWAYS try to stop demo
+    stopDemoMode();
+
+  });
+});
+
+
+
+
+saveListBtn.onclick=saveRankingToFile;
+  
+  
+  dataChar.addEventListener("characteristicvaluechanged",e=>{
+    const msg=new TextDecoder().decode(e.target.value).trim();
+    if(msg.startsWith("SCORE:")){
+      score=parseInt(msg.split(":")[1]);
+      scoreEl.innerText=score;
+      const p=ranking.find(x=>x.id===currentPlayerId);
+      if(p){
+        p.score=score;
+        ranking.sort((a,b)=>b.score-a.score);
+        localStorage.setItem("footballRanking",JSON.stringify(ranking));
+        renderRanking();
+        scrollTo(document.querySelector(`[data-id="${currentPlayerId}"]`));
+      }
+    }
+    if(msg==="STATE:GAME_OVER") endGame();
+  });
+};
+
+/* ===== GAME FLOW ===== */
+startCornerBtn.onclick=()=>overlay.style.display="flex";
+
+function confirmPlayer(){
+  currentPlayerId=Date.now();
+  ranking.push({
+    id:currentPlayerId,
+    name:document.getElementById("playerName").value||"PLAYER",
+    country:document.getElementById("country").value,
+    score:0
+  });
+  overlay.style.display="none";
+  renderRanking();
+  setTimeout(()=>scrollTo(
+    document.querySelector(`[data-id="${currentPlayerId}"]`),false),50);
+  startGame();
+}
+
+async function startGame(){
+  startCornerBtn.style.display="none";
+   stopDemoMode();     // ✅ stop demo if running
+  startIdleTimer();   // ✅ reset timer
+  
+  updateDailyStats();   // ✅ ADD THIS LINE
+  
+  
+  playRandomMusic();
+  score=0;timer=30;
+  scoreEl.innerText=0;
+  timerEl.innerText=timer;
+  container.classList.remove("results");
+  gameEl.classList.remove("shrink");
+  startCornerBtn.style.display="none";
+ 
+ if(commandChar){
+  commandChar.writeValueWithoutResponse(
+    new TextEncoder().encode("START")
+  );
+}
+  clearInterval(interval);
+ interval=setInterval(()=>{
+  timer--;
+  timerEl.innerText = timer;
+
+  if(timer <= 0){
+    clearInterval(interval);
+    endGame();   // 🔥 THIS IS THE MISSING LINE
+  }
+
+},1000);
+}
+
+function endGame(){
+lastActivity = Date.now();
+  startCornerBtn.style.display="inline-block";
+  stopMusic();
+  clearInterval(interval);
+  lastFinishedPlayerId=currentPlayerId;
+  currentPlayerId=null;
+  container.classList.add("results");
+  gameEl.classList.add("shrink");
+  
+
+  renderRanking(true);
+  setTimeout(()=>scrollTo(
+    document.querySelector(`[data-id="${lastFinishedPlayerId}"]`)),200);
+
+  setTimeout(()=>{
+    renderRanking(false);
+    scrollTopSmooth();
+  },5000);
+
+saveRankingToFile();
+startIdleTimer();
+updateDailyStats();
+}
+
+/* RESET */
+resetBtn.onclick=()=>{
+  ranking=[];
+  localStorage.removeItem("footballRanking");
+  renderRanking();
+};
+
+/* INIT */
+renderRanking();
+startIdleTimer();   // 🔥 VERY IMPORTANT
+
+statsBtn.onclick = ()=>{
+  renderStats();
+  statsPopup.style.display = "flex";
+};
+
+/* ===== AUTO FULLSCREEN AFTER 20s ===== */
+
+setTimeout(()=>{
+  enterFullscreen();
+},20000);
+
+function enterFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen().catch(()=>{
+      console.log("Auto fullscreen blocked");
+    });
+  }
+}
+/* ===== ENABLE FULLSCREEN ON FIRST CLICK ===== */
+
+document.addEventListener("click",()=>{
+  enterFullscreen();
+},{ once:true });
+</script>
+
+</body>
+</html>
